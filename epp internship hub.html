@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPP Internship Hub - BPK RI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #003366, #005baa);
+            --text-gradient: linear-gradient(45deg, #FFD700, #F0C200);
+            --nav-bg: #002855;
+            --accent-color: #D4AF37;  
+            --bg-color: #f4f7fb;
+            --card-bg: #FFFFFF;
+            --text-color: #333333;
+            --text-muted: #718096;
+            --border-color: #E2E8F0;
+            --success-color: #10B981; 
+            --danger-color: #EF4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Section Profesional */
+        .hero {
+            min-height: 85vh;
+            background: linear-gradient(rgba(0, 51, 102, 0.85), rgba(0, 51, 102, 0.85)), 
+                        url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200") no-repeat center center;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .hero-overlay {
+            max-width: 900px;
+            padding: 20px;
+        }
+
+        .hero-logo {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+            background: white;
+            border-radius: 50%;
+            padding: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.25);
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 16px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            background: var(--text-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 3px 6px rgba(0,0,0,0.3));
+        }
+
+        .hero p {
+            max-width: 850px;
+            margin: auto;
+            opacity: .9;
+            font-size: 12pt;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 25px;
+            background: #D4AF37;
+            color: #003366;
+            padding: 14px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .hero-button:hover {
+            background: #F0C200;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Navigasi Menu Atas */
+        nav {
+            background: var(--nav-bg);
+            padding: 10px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+
+        nav a {
+            color: #E2E8F0;
+            text-decoration: none;
+            font-size: 9.5pt;
+            font-weight: 500;
+            padding: 10px 14px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav a:hover, nav a.active {
+            color: #FFFFFF;
+            background: rgba(255, 255, 255, 0.08);
+            border-bottom-color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        /* Content Area */
+        .content-area {
+            padding: 40px 10%;
+            flex-grow: 1;
+        }
+
+        .page-view {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        /* Cards & Components */
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .card h3 {
+            font-size: 13pt;
+            color: #003366;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 12px;
+            font-weight: 700;
+        }
+
+        /* Grid Layout Umum */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        /* Khusus Grid Prosedur: 3 di atas, 2 di bawah */
+        .prosedur-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .prosedur-card-3 {
+            grid-column: span 2;
+        }
+        .prosedur-card-2 {
+            grid-column: 2 / span 2;
+        }
+        .prosedur-card-2-last {
+            grid-column: 4 / span 2;
+        }
+
+        /* Responsive untuk Prosedur di Layar Kecil / HP */
+        @media (max-width: 900px) {
+            .prosedur-grid {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .prosedur-card-3, .prosedur-card-2, .prosedur-card-2-last {
+                grid-column: auto;
+            }
+        }
+
+        .dashboard-info-card {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.04);
+            border-top: 4px solid #003366;
+            transition: transform 0.2s;
+        }
+        
+        .dashboard-info-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .dashboard-info-card h4 {
+            color: #003366;
+            margin-bottom: 8px;
+            font-size: 11pt;
+            font-weight: 700;
+        }
+
+        .dashboard-info-card p, .dashboard-info-card ol {
+            font-size: 9.5pt;
+            color: #4A5568;
+            line-height: 1.6;
+        }
+
+        .dashboard-info-card ol {
+            padding-left: 16px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: #E2E8F0;
+            border-radius: 10px;
+            height: 24px;
+            width: 100%;
+            margin-bottom: 25px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #10B981, #059669);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .progress-text {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            top: 0;
+            left: 0;
+            line-height: 24px;
+            font-size: 9.5pt;
+            font-weight: 600;
+            color: #1A202C;
+        }
+
+        /* Custom Input Form */
+        .custom-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .custom-input-group input {
+            flex-grow: 1;
+            padding: 12px 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 10pt;
+        }
+
+        .custom-input-group input:focus {
+            outline: none;
+            border-color: #005baa;
+        }
+
+        .custom-input-group button {
+            background: #003366;
+            color: white;
+            border: none;
+            padding: 0 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 10pt;
+            transition: background 0.2s;
+        }
+
+        .custom-input-group button:hover {
+            background: #005baa;
+        }
+
+        /* Tables Styling */
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 9.5pt;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .custom-table th {
+            background: linear-gradient(135deg, #003366, #004b8d);
+            color: white;
+            text-align: left;
+            padding: 14px 16px;
+            font-weight: 600;
+        }
+
+        .custom-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+            color: #4A5568;
+            line-height: 1.5;
+        }
+
+        .custom-table tr:nth-child(even) {
+            background-color: #F8FAFC;
+        }
+
+        /* Interactive Collapsible List */
+        .collapsible-header {
+            background: #F8FAFC;
+            padding: 14px 18px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #003366;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10pt;
+            transition: all 0.2s ease;
+        }
+
+        .collapsible-header:hover {
+            border-color: #005baa;
+            background: #F0F4F8;
+        }
+
+        .collapsible-content {
+            display: none;
+            padding: 15px 20px;
+            border: 1px solid var(--border-color);
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            margin-top: -8px;
+            margin-bottom: 12px;
+            background: white;
+            font-size: 9.5pt;
+            line-height: 1.6;
+            color: #4A5568;
+        }
+
+        .badge-position {
+            background: #EBF8FF;
+            color: #2B6CB0;
+            font-size: 8.5pt;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            border: 1px solid #BEE3F8;
+        }
+
+        .structure-img {
+            width: 100%;
+            max-width: 650px;
+            height: auto;
+            display: block;
+            margin: 15px auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Checklist Component */
+        .checklist-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .checklist-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            background: #F8FAFC;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .checklist-left {
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+            cursor: pointer;
+        }
+
+        .checklist-card.checked-item {
+            background: #E6F4EA;
+            border-color: var(--success-color);
+        }
+
+        .checklist-card input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 15px;
+            cursor: pointer;
+            accent-color: var(--success-color);
+        }
+
+        .checklist-title {
+            font-size: 10pt;
+            font-weight: 600;
+            color: #003366;
+        }
+
+        .checklist-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-action {
+            padding: 6px 12px;
+            font-size: 8.5pt;
+            font-weight: 600;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            background: white;
+            transition: all 0.2s;
+        }
+
+        .btn-edit { color: #2B6CB0; }
+        .btn-edit:hover { background: #EBF8FF; border-color: #BEE3F8; }
+        .btn-delete { color: var(--danger-color); }
+        .btn-delete:hover { background: #FEE2E2; border-color: #FCA5A5; }
+
+        /* Search & FAQ UI */
+        .search-box {
+            width: 100%;
+            padding: 14px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 10pt;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #005baa;
+        }
+
+        .faq-item {
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: #003366;
+            padding: 16px 20px;
+            background: #F8FAFC;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10pt;
+        }
+
+        .faq-answer {
+            color: #4A5568;
+            font-size: 9.5pt;
+            padding: 16px 20px;
+            line-height: 1.6;
+            border-top: 1px solid var(--border-color);
+            background: white;
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--nav-bg);
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+            margin-top: auto;
+            font-size: 9.5pt;
+            line-height: 1.8;
+            border-top: 4px solid var(--accent-color);
+        }
+
+        footer h3 {
+            color: #FFD700;
+            font-size: 13pt;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-overlay">
+            <img src="https://maluku.bpk.go.id/wp-content/uploads/2019/01/BPK-512-copy.jpg" alt="Logo BPK" class="hero-logo">
+            <h1>EPP Internship Hub</h1>
+            <p>Platform Informasi, Orientasi, dan Panduan Mandiri Peserta Magang<br>Pusat Evaluasi dan Pelaporan Pemeriksaan Keuangan Negara</p>
+            <a href="#nav-section" class="hero-button">Mulai Eksplorasi</a>
+        </div>
+    </header>
+
+    <nav id="nav-section">
+        <ul class="nav-container">
+            <li><a href="#" class="nav-item active" onclick="switchTab(event, 'dashboard')">🏠 Beranda</a></li>
+            <li><a href="#" class="nav-item" onclick="switchTab(event, 'profil')">🏢 Struktur Organisasi</a></li>
+            <li><a href="#" class="nav-item" onclick="switchTab(event, 'aplikasi')">💻 Perangkat Kerja</a></li>
+            <li><a href="#" class="nav-item" onclick="switchTab(event, 'kelengkapan')">🗂️ Kelengkapan Berkas</a></li>
+            <li><a href="#" class="nav-item" onclick="switchTab(event, 'tugas')">📋 Katalog Tugas</a></li>
+            <li><a href="#" class="nav-item" onclick="switchTab(event, 'prosedur')">⚙️ Prosedur Teknis</a></li>
+            <li><a href="#" class="nav-item" onclick="switchTab(event, 'faq')">❓ FAQ Penunjang</a></li>
+        </ul>
+    </nav>
+
+    <div class="content-area">
+        
+        <div id="dashboard" class="page-view active">
+            <div class="card">
+                <h3 style="text-align: center; border-left: none; padding-left: 0;">Selamat Datang di Portal Magang Pusat Evaluasi dan Pelaporan!</h3>
+                <br>
+                <p style="font-size: 10.5pt; line-height: 1.7; color: #4A5568; text-align: center;">
+                    Platform digital ini dikembangkan sebagai media akselerasi pemahaman bagi seluruh peserta magang yang ditempatkan di Pusat Evaluasi dan Pelaporan Pemeriksaan Keuangan Negara. Melalui hub ini, Anda dapat mempelajari manajemen kelembagaan organisasi serta prosedur operasional administrasi secara mandiri sejak program magang dimulai. Gunakan menu navigasi di atas untuk menelusuri seluruh panduan operasional harian.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Ringkasan Profil Penempatan Magang</h3>
+                <div class="grid" style="margin-top: 15px;">
+                    <div class="dashboard-info-card">
+                        <h4>🏢 Unit Kerja</h4>
+                        <p>Pusat Evaluasi dan Pelaporan (EPP)</p>
+                    </div>
+                    <div class="dashboard-info-card">
+                        <h4>👥 Kepala Pusat</h4>
+                        <p>Ikhtaria Syaziah</p>
+                    </div>
+                    <div class="dashboard-info-card">
+                        <h4>⏰ Jam Kerja</h4>
+                        <p>07.30 – 16.00 WIB</p>
+                    </div>
+                    <div class="dashboard-info-card">
+                        <h4>💻 Sistem Kerja</h4>
+                        <p>WFO dan WFH</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Aturan Dasar Jadwal & Seragam Mingguan</h3>
+                <div class="grid">
+                    <div class="dashboard-info-card">
+                        <h4>📅 Senin - Rabu</h4>
+                        <p>Atasan berwarna putih formal serta celana atau rok kain warna hitam.<br><strong>Sistem Kerja:</strong> Work From Office (WFO).</p>
+                    </div>
+                    <div class="dashboard-info-card">
+                        <h4>📅 Kamis</h4>
+                        <p>Pakaian bebas yang rapi, sopan, atau batik khas daerah.<br><strong>Sistem Kerja:</strong> Work From Office (WFO).</p>
+                    </div>
+                    <div class="dashboard-info-card">
+                        <h4>📅 Jumat</h4>
+                        <p>Pakaian bebas, rapi, dan sopan.<br><strong>Sistem Kerja:</strong> Work From Home (WFH).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="profil" class="page-view">
+            <div class="card">
+                <h3>Struktur Badan Perencanaan, Evaluasi, dan Kebijakan Pemeriksaan Keuangan Negara (Renvaja)</h3>
+                <p style="font-size: 9.5pt; color: var(--text-muted); margin-bottom: 12px;">Berdasarkan Peraturan BPK RI Nomor 1 Tahun 2025, rumpun unit pelaksana tugas penunjang ini membawahi Sekretariat Badan dan 3 struktur pusat operasional harian:</p>
+                
+                <img src="struktur-renvaja.png" alt="Bagan Struktur Organisasi Renvaja" class="structure-img" onerror="this.src='https://via.placeholder.com/600x250?text=Bagan+Struktur+Renvaja+BPK';">
+
+                <div class="collapsible-header" style="background:#E2E8F0;" onclick="toggleCollapse(this)">• Sekretariat Badan Renvaja<span>▼</span></div>
+                <div class="collapsible-content">
+                    <strong>Kepala Sekretariat: Sri Doso Kumolo Putri</strong><br><br>
+                    Menyelenggarakan fungsi pelayanan teknis dan administratif, pengelolaan korespondensi kedinasan/tata usaha, urusan kepegawaian internal rumpun badan, penataan logistik rumah tangga, penyusunan rencana kerja operasional program tahunan, serta koordinasi pemantauan akuntabilitas kinerja internal seluruh unit pusat di lingkungan Badan Renvaja.
+                </div>
+
+                <div class="collapsible-header" onclick="toggleCollapse(this)">• Pusat Perencanaan Strategis dan Manajemen Kinerja (PSMK) <span>▼</span></div>
+                <div class="collapsible-content">
+                    <strong>Kepala Pusat: Felicia Yudhaningtyas</strong><br><br>
+                    Menyelenggarakan fungsi perumusan, pemantauan, serta pengevaluasian berkas Rencana Strategis (Renstra), dokumen acuan Rencana Implementasi Renstra (RIR), peta target capaian indikator kerja utama, manajemen risiko, serta tata laksana manajemen perubahan internal BPK.
+                </div>
+                
+                <div class="collapsible-header" onclick="toggleCollapse(this)">• Pusat Evaluasi dan Pelaporan Pemeriksaan Keuangan Negara (EPP) <span class="badge-position">📌 Posisi Penempatan Anda Saat Ini</span> <span>▼</span></div>
+                <div class="collapsible-content">
+                    <strong>Kepala Pusat: Ikhtaria Syaziah</strong><br><br>
+                    <strong>Tugas Pokok Utama:</strong> Mengoordinasikan dan menyusun IHPS, IHPL, serta laporan evaluasi hasil pemeriksaan; menganalisis dan mengevaluasi data pemantauan tindak lanjut rekomendasi hasil pemeriksaan serta penyelesaian ganti kerugian negara/daerah; menyusun konsep pendapat BPK; merumuskan kebijakan pemeriksaan oleh pihak di luar BPK; serta mengelola database KAP terdaftar dan penggunaan akuntan publik, pemeriksa, maupun tenaga ahli eksternal.<br><br>
+                    <strong>Fungsi Strategis Pusat:</strong>
+                    <ul style="padding-left: 20px; font-size: 9.5pt; line-height: 1.6;">
+                        <li>Perumusan rencana kegiatan, sasaran, dan pengevaluasian rencana aksi Pusat EPP dengan mengidentifikasi IKU berdasarkan Renstra dan RIR BPK.</li>
+                        <li>Pelaksanaan analisis dan evaluasi secara komprehensif atas hasil pemeriksaan Ditjen PKN for penyusunan dokumen IHPS dan IHPL.</li>
+                        <li>Penyusunan rancangan konsep pendapat BPK berdasarkan berkas laporan hasil pemeriksaan (LHP).</li>
+                        <li>Pelaksanaan manajemen risiko, manajemen perubahan, serta manajemen pengetahuan (knowledge management) pada lingkup internal pusat.</li>
+                        <li>Penyusunan berkas laporan kinerja tahunan Pusat EPP dan pelaporan berkala kepada Kepala Badan Renvaja.</li>
+                    </ul>
+                </div>
+                
+                <div class="collapsible-header" onclick="toggleCollapse(this)">• Pusat Analisis Kebijakan Pemeriksaan Keuangan Negara (Anjak) <span>▼</span></div>
+                <div class="collapsible-content">
+                    <strong>Kepala Pusat: Selvia Vivi Devianti</strong><br><br>
+                    Menyelenggarakan fungsi analisis perkembangan standar audit nasional maupun internasional, penyusunan draf Standar Pemeriksaan Keuangan Negara (SPKN), pedoman petunjuk teknis/pelaksanaan audit, koordinasi komite standar, serta pengelolaan penulisan ilmiah/jurnal resmi BPK.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Struktur Bidang di Pusat Evaluasi dan Pelaporan (EPP)</h3>
+                <p style="font-size: 9pt; color: var(--text-muted); margin-bottom: 15px;">*Klik pada nama Bidang di bawah untuk melihat tugas dan fungsi operasional lengkap dari masing-masing Subbidang (Sumber: Peraturan BPK RI No. 1 Tahun 2025):</p>
+                
+                <img src="struktur-epp.png" alt="Bagan Struktur Detail EPP" class="structure-img" onerror="this.src='https://via.placeholder.com/600x250?text=Bagan+Struktur+Detail+EPP';">
+
+                <div class="collapsible-header" style="background:#E2E8F0;" onclick="toggleCollapse(this)">📁 Bidang Evaluasi dan Pelaporan Pemeriksaan Keuangan <span>▼</span></div>
+                <div class="collapsible-content">
+                    <strong>Kepala Bidang: Endah Suwarni</strong><br><br>
+                    <strong>• Subbidang Evaluasi dan Pelaporan Pemeriksaan Keuangan I (Dwi Afriyanti):</strong><br>
+                    Menyiapkan bahan draf penyusunan IHPS, IHPL, dan laporan evaluasi komprehensif atas seluruh hasil pemeriksaan keuangan lingkup <strong>Ditjen PKN I, II, III, V, VIII, dan Organisasi Internasional</strong>; menganalisis data pemantauan tindak lanjut rekomendasi audit keuangan dan penyelesaian ganti kerugian negara/daerah; serta menyusun konsep pendapat BPK berbasis laporan audit keuangan.<br><br>
+                    <strong>• Subbidang Evaluasi dan Pelaporan Pemeriksaan Keuangan II (Machmudah):</strong><br>
+                    Menyiapkan bahan draf penyusunan IHPS, IHPL, dan laporan evaluasi komprehensif atas seluruh hasil pemeriksaan keuangan lingkup <strong>Ditjen PKN IV, VI, dan VII</strong>; menganalisis data pemantauan tindak lanjut rekomendasi audit keuangan dan penyelesaian ganti kerugian negara/daerah; serta menyusun konsep pendapat BPK berbasis laporan audit keuangan.<br><br>
+                    <strong>• Subbidang Evaluasi dan Pelaporan Pemeriksaan Keuangan III (Oktaria Mayasari):</strong><br>
+                    Menyusun dan memutakhirkan kebijakan penggunaan pihak di luar BPK yang melakukan audit keuangan negara; mengelola penggunaan pemeriksa dan/atau tenaga ahli eksternal yang bekerja atas nama BPK; mengelola dan menganalisis database Akuntan Publik (AP) dan Kantor Akuntan Publik (KAP) terdaftar di BPK; serta menyusun ikhtisar atas evaluasi hasil pemeriksaan oleh KAP sesuai perundang-undangan.
+                </div>
+
+                <div class="collapsible-header" style="background:#E2E8F0;" onclick="toggleCollapse(this)">📁 Bidang Evaluasi dan Pelaporan Pemeriksaan Kinerja <span>▼</span></div>
+                <div class="collapsible-content">
+                    <strong>Kepala Bidang: Sulung Setyo Amboro</strong><br><br>
+                    <strong>• Subbidang Evaluasi dan Pelaporan Pemeriksaan Kinerja I (Eni Triana Yuliani):</strong><br>
+                    Menyiapkan bahan draf penyusunan IHPS, IHPL, dan laporan evaluasi komprehensif atas seluruh hasil pemeriksaan kinerja lingkup <strong>Ditjen PKN I, II, III, V, VIII, dan Organisasi Internasional</strong>; menganalisis data pemantauan tindak lanjut rekomendasi audit kinerja dan pemantauan data ganti kerugian negara/daerah; serta menyusun konsep pendapat BPK berbasis laporan audit kinerja.<br><br>
+                    <strong>• Subbidang Evaluasi dan Pelaporan Pemeriksaan Kinerja II (Nico Andrianto):</strong><br>
+                    Menyiapkan bahan draf penyusunan IHPS, IHPL, dan laporan evaluasi komprehensif atas seluruh hasil pemeriksaan kinerja lingkup <strong>Ditjen PKN IV, VI, dan VII</strong>; menganalisis data pemantauan tindak lanjut rekomendasi audit kinerja dan pemantauan data ganti kerugian negara/daerah; serta menyusun konsep pendapat BPK berbasis laporan audit kinerja.
+                </div>
+
+                <div class="collapsible-header" style="background:#E2E8F0;" onclick="toggleCollapse(this)">📁 Bidang Evaluasi dan Pelaporan Pemeriksaan Dengan Tujuan Tertentu / PDTT <span>▼</span></div>
+                <div class="collapsible-content">
+                    <strong>Kepala Bidang: Muhammad Redza W</strong><br><br>
+                    <strong>• Subbidang Evaluasi dan Pelaporan Pemeriksaan Dengan Tujuan Tertentu I (Yunita Kusumaningsih):</strong><br>
+                    Menyiapkan bahan draf penyusunan IHPS, IHPL, dan laporan evaluasi komprehensif atas seluruh hasil pemeriksaan kepatuhan/DTT lingkup <strong>Ditjen PKN I, II, III, V, VIII, dan Organisasi Internasional</strong>; menganalisis data pemantauan tindak lanjut rekomendasi DTT dan penyelesaian ganti kerugian negara/daerah; serta menyusun konsep pendapat BPK berbasis laporan audit DTT.<br><br>
+                    <strong>• Subbidang Evaluasi dan Pelaporan Pemeriksaan Dengan Tujuan Tertentu II (Siti Murtafiah):</strong><br>
+                    Menyiapkan bahan draf penyusunan IHPS, IHPL, dan laporan evaluasi komprehensif atas seluruh hasil pemeriksaan kepatuhan/DTT lingkup <strong>Ditjen PKN IV, VI, dan VII</strong>; menganalisis data pemantauan tindak lanjut rekomendasi DTT dan penyelesaian ganti kerugian negara/daerah; serta menyusun konsep pendapat BPK berbasis laporan audit DTT.
+                </div>
+            </div>
+        </div>
+
+        <div id="aplikasi" class="page-view">
+            <div class="card">
+                <h3>Sistem Aplikasi & Perangkat Kerja Utama</h3>
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Nama Media/Sistem</th>
+                            <th>Uraian Penggunaan dalam Process Kerja</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Microsoft Word</strong></td>
+                            <td>Perangkat lunak utama untuk membuka berkas, menelaah narasi, serta melakukan perbaikan draf format dokumen.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Microsoft Edge</strong></td>
+                            <td>Browser internal standar untuk meninjau file draf kelengkapan dokumen.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Microsoft Excel</strong></td>
+                            <td>Aplikasi spreadsheet untuk pengorganisasian data, sorting, dan pembuatan hyperlink, dan sebagainya.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Aplikasi Internal BPK</strong></td>
+                            <td>Platform penunjang lainnya, seperti aplikasi Partner BPK (untuk verifikasi berkas pendaftaran Kantor Akuntan Publik).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="kelengkapan" class="page-view">
+            <div class="card">
+                <h3>Progress Kelengkapan Berkas</h3>
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                    <div class="progress-text" id="progressText">0% Selesai (0/6 Berkas)</div>
+                </div>
+
+                <p style="font-size: 9.5pt; font-weight:600; color: #003366; margin-bottom: 8px;">➕ Tambah Ketentuan Berkas Khusus Kampus Anda:</p>
+                <div class="custom-input-group">
+                    <input type="text" id="customFileInp" placeholder="Contoh: Form Logbook Universitas Indonesia, Surat Tugas Kuliah Kerja Nyata...">
+                    <button onclick="addCustomChecklistItem()">Tambah Berkas</button>
+                </div>
+
+                <div class="checklist-container" id="mainChecklistContainer">
+                    <div class="checklist-card">
+                        <div class="checklist-left" onclick="toggleChecklist(this)">
+                            <input type="checkbox"> <span class="checklist-title">Tata Tertib Magang BPK RI</span>
+                        </div>
+                        <div class="checklist-actions">
+                            <button class="btn-action btn-edit" onclick="editItem(this)">✏️ Edit</button>
+                            <button class="btn-action btn-delete" onclick="deleteItem(this)">❌ Hapus</button>
+                        </div>
+                    </div>
+                    <div class="checklist-card">
+                        <div class="checklist-left" onclick="toggleChecklist(this)">
+                            <input type="checkbox"> <span class="checklist-title">Surat Pernyataan Peserta Magang</span>
+                        </div>
+                        <div class="checklist-actions">
+                            <button class="btn-action btn-edit" onclick="editItem(this)">✏️ Edit</button>
+                            <button class="btn-action btn-delete" onclick="deleteItem(this)">❌ Hapus</button>
+                        </div>
+                    </div>
+                    <div class="checklist-card">
+                        <div class="checklist-left" onclick="toggleChecklist(this)">
+                            <input type="checkbox"> <span class="checklist-title">Form Penempatan Magang</span>
+                        </div>
+                        <div class="checklist-actions">
+                            <button class="btn-action btn-edit" onclick="editItem(this)">✏️ Edit</button>
+                            <button class="btn-action btn-delete" onclick="deleteItem(this)">❌ Hapus</button>
+                        </div>
+                    </div>
+                    <div class="checklist-card">
+                        <div class="checklist-left" onclick="toggleChecklist(this)">
+                            <input type="checkbox"> <span class="checklist-title">Absensi Mingguan Peserta Magang</span>
+                        </div>
+                        <div class="checklist-actions">
+                            <button class="btn-action btn-edit" onclick="editItem(this)">✏️ Edit</button>
+                            <button class="btn-action btn-delete" onclick="deleteItem(this)">❌ Hapus</button>
+                        </div>
+                    </div>
+                    <div class="checklist-card">
+                        <div class="checklist-left" onclick="toggleChecklist(this)">
+                            <input type="checkbox"> <span class="checklist-title">Penilaian Magang Mahasiswa</span>
+                        </div>
+                        <div class="checklist-actions">
+                            <button class="btn-action btn-edit" onclick="editItem(this)">✏️ Edit</button>
+                            <button class="btn-action btn-delete" onclick="deleteItem(this)">❌ Hapus</button>
+                        </div>
+                    </div>
+                    <div class="checklist-card">
+                        <div class="checklist-left" onclick="toggleChecklist(this)">
+                            <input type="checkbox"> <span class="checklist-title">Tugas Presentasi Peserta Magang</span>
+                        </div>
+                        <div class="checklist-actions">
+                            <button class="btn-action btn-edit" onclick="editItem(this)">✏️ Edit</button>
+                            <button class="btn-action btn-delete" onclick="deleteItem(this)">❌ Hapus</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tugas" class="page-view">
+            <div class="card">
+                <h3>Jenis Aktivitas Kerja Harian Peserta Magang</h3>
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Jenis Aktivitas Kerja</th>
+                            <th>Uraian Deskripsi Substansi Tugas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Pengolahan Spreadsheet Mandiri</strong></td>
+                            <td>Pemanfaatan Microsoft Excel untuk penataan data kuantitatif, seperti mengevaluasi akurasi laporan hasil pemeriksaan dengan menggunakan rumus excel.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Studi Laporan Keuangan</strong></td>
+                            <td>Membaca, merangkum, dan menganalisis keselarasan akun Laporan Keuangan Pemerintah Daerah (LKPD) maupun Laporan Keuangan Pemerintah Pusat (LKPP) guna menunjang pemahaman audit sektor publik.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pencermatan Draf Dokumen</strong></td>
+                            <td>Membantu proses pencermatan draf catatan masukan atas konsep pengorganisasian berkas data atau tata kelola administrasi internal.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Perbaikan Kerapian Laporan</strong></td>
+                            <td>Membantu merapikan tata letak, keselarasan kalimat, standarisasi dokumen evaluasi draf agar seragam sesuai ketentuan format institusi.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="prosedur" class="page-view">
+            <div class="card" style="border: none; box-shadow: none; padding: 0; background: transparent;">
+                <p style="font-size: 10pt; color: var(--text-muted); margin-bottom: 15px;">Peralatan logistik penunjang kerja harian terletak di area logistik tepat berada di samping tempat duduk magang Anda.</p>
+                
+                <div class="prosedur-grid">
+                    <div class="dashboard-info-card chimneys-card-1`i" style="grid-column: span 2;">
+                        <h4>🖨️ Print Dokumen</h4>
+                        <ol>
+                            <li>Pastikan kertas terisi pada baki boks mesin printer.</li>
+                            <li>Hubungkan kabel printer dengan perangkat laptop Anda.</li>
+                            <li>Tekan kombinasi `Ctrl + P` pada draf Word/Excel.</li>
+                            <li>Pilih nama driver printer standar di samping meja.</li>
+                            <li>Sesuaikan ukuran standar kertas (A4/F4) dan klik Print.</li>
+                        </ol>
+                    </div>
+
+                    <div class="dashboard-info-card" style="grid-column: span 2;">
+                        <h4>📄 Scan Dokumen</h4>
+                        <ol>
+                            <li>Pastikan berkas bersih dari isi staples/klip kertas.</li>
+                            <li>Letakkan lembaran berkas secara presisi menghadap kaca.</li>
+                            <li>Atur resolusi pemindaian kantor (200-300 DPI).</li>
+                            <li>Pilih format ekstensi keluaran dokumen (PDF / JPEG).</li>
+                        </ol>
+                    </div>
+
+                    <div class="dashboard-info-card" style="grid-column: span 2;">
+                        <h4>✂️ Shredder Kertas</h4>
+                        <p>Demi menjaga kerahasiaan draf data instansi, dokumen yang salah cetak atau sudah tidak digunakan lagi wajib dihancurkan menggunakan mesin penghancur kertas otomatis dengan cara menaruh kertas pada celah masukan tersebut.</p>
+                    </div>
+
+                    <div class="dashboard-info-card" style="grid-column: 2 / span 2;">
+                        <h4>📸 Timestamp Camera</h4>
+                        <p>Digunakan untuk dokumentasi presensi visual kegiatan rapat dinas harian, agenda FGD internal pusat, serta rangkaian penugasan harian dinas lainnya.</p>
+                    </div>
+
+                    <div class="dashboard-info-card" style="grid-column: 4 / span 2; border-top-color: var(--accent-color);">
+                        <h4>💾 Flashdisk Mandiri</h4>
+                        <p>Peserta magang membawa flashdisk pribadi untuk transfer dokumen umum harian. Wajib scan antivirus berkala dan dilarang memindahkan database rahasia tanpa persetujuan Pembimbing Lapangan/Mentor.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="faq" class="page-view">
+            <div class="card">
+                <h3>Frequently Asked Questions (Pertanyaan Sering Diajukan Peserta Magang)</h3>
+                <input type="text" class="search-box" id="faqSearch" onkeyup="filterFAQ()" placeholder="Ketik kata kunci pencarian... (misal: jam, absensi, seragam, bimbingan)">
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">⏱️ Jam berapa jam masuk dan pulang kantor untuk peserta magang? <span>▼</span></div>
+                    <div class="faq-answer">Jam kerja untuk peserta magang standarnya adalah pukul 07.30 s.d. 16.00 WIB setiap harinya. Peserta magang dapat pulang lebih cepat atau lambat tergantung situasi dan kebutuhan penugasan kantor. Bagi pegawai BPK sendiri sistem jam kerjanya fleksibel (misal datang jam 09.00 maka jam pulangnya disesuaikan mundur).</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">📝 Bagaimana ketentuan pengisian absensi dan meminta tanda tangan mentor? <span>▼</span></div>
+                    <div class="faq-answer">Absensi fisik harian wajib diisi rincian kegiatan setiap harinya di absensi mingguan secara manual. Mahasiswa mengisi kegiatan setiap harinya di absensi mingguan secara manual, namun pengumpulan tanda tangan Pembimbing Lapangan/Mentor dilakukan seminggu sekali (atur dan sesuaikan jadwal dengan baik, jangan sampai mengganggu kesibukan penugasan Pembimbing Lapangan/Mentor).</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">👔 Apakah seragam putih-hitam wajib dipakai setiap hari? <span>▼</span></div>
+                    <div class="faq-answer">Tidak. Pakaian atasan putih formal dan celana/rok kain hitam formal hanya wajib dikenakan pada hari Senin sampai Rabu. Pada hari Kamis diperkenankan baju bebas berkerah yang rapi, sopan, atau batik. Hari Jumat dilaksanakan tugas mandiri dari rumah (WFH).</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">📖 Bagaimana etika meminta bimbingan laporan magang atau skripsi? <span>▼</span></div>
+                    <div class="faq-answer">Jangan melakukan bimbingan ketika jam istirahat kantor (12.00 - 13.00 WIB). Usahakan untuk melihat kondisi Mentor terlebih dahulu apakah sedang sibuk atau tidak, dan sangat diwajibkan untuk mengirim pesan atau mengabari mentor terlebih dahulu sebelum proses bimbingan tatap muka dilakukan.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">🔒 Apakah data atau berkas dokumen di kantor boleh disalin ke laptop pribadi? <span>▼</span></div>
+                    <div class="faq-answer">Tidak boleh. Sesuai aturan kerahasiaan BPK RI, seluruh dokumen di lingkungan kantor bersifat rahasia kedinasan internal. Anda dilarang keras menyalin, memindahkan ke perangkat pribadi, atau menyebarluaskannya tanpa izin resmi tertulis dari pimpinan unit kerja.</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <h3>EPP Internship Hub</h3>
+        <p>Pusat Evaluasi dan Pelaporan Pemeriksaan Keuangan Negara</p>
+        <p style="opacity: 0.75; font-size: 8.5pt; margin-top: 10px;">Output Kontribusi Proyek Inovasi Perangkat Lunak Magang</p>
+        <p style="margin-top: 5px;">Disusun Oleh: Athaya Artanti Hanafi – Peserta Magang Tahun 2026</p>
+    </footer>
+
+<script>
+    // Tab Navigation System
+    function switchTab(event, tabId) {
+        event.preventDefault();
+        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+        document.querySelectorAll('.page-view').forEach(page => page.classList.remove('active'));
+        
+        let targetElement = event.target.closest('.nav-item');
+        if(targetElement) {
+            targetElement.classList.add('active');
+        } else {
+            let navLinks = document.querySelectorAll('.nav-item');
+            navLinks.forEach(link => {
+                if(link.getAttribute('onclick').includes(tabId)) link.classList.add('active');
+            });
+        }
+        
+        document.getElementById(tabId).classList.add('active');
+        
+        if(tabId !== 'dashboard') {
+            document.getElementById('nav-section').scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+    // Accordion / Collapsible System
+    function toggleCollapse(element) {
+        let content = element.nextElementSibling;
+        let span = element.querySelector('span');
+        if (content.style.display === 'block') {
+            content.style.display = 'none';
+            span.innerHTML = '▼';
+        } else {
+            content.style.display = 'block';
+            span.innerHTML = '▲';
+        }
+    }
+
+    // Interactive Checklist System
+    function toggleChecklist(element) {
+        let card = element.closest('.checklist-card');
+        let checkbox = card.querySelector('input[type="checkbox"]');
+        if (event.target !== checkbox) {
+            checkbox.checked = !checkbox.checked;
+        }
+        
+        if (checkbox.checked) {
+            card.classList.add('checked-item');
+        } else {
+            card.classList.remove('checked-item');
+        }
+        updateProgress();
+    }
+
+    // Tambah Checklist Berkas Kampus Mandiri
+    function addCustomChecklistItem() {
+        let inputField = document.getElementById('customFileInp');
+        let fileTitle = inputField.value.trim();
+        
+        if(fileTitle === "") {
+            alert("Silakan ketik nama berkas ketentuan kampus terlebih dahulu!");
+            return;
+        }
+        
+        let container = document.getElementById('mainChecklistContainer');
+        let newCard = document.createElement('div');
+        newCard.className = "checklist-card";
+        newCard.innerHTML = `
+            <div class="checklist-left" onclick="toggleChecklist(this)">
+                <input type="checkbox"> <span class="checklist-title">${fileTitle} (Ketentuan Kampus)</span>
+            </div>
+            <div class="checklist-actions">
+                <button class="btn-action btn-edit" onclick="editItem(this)">✏️ Edit</button>
+                <button class="btn-action btn-delete" onclick="deleteItem(this)">❌ Hapus</button>
+            </div>
+        `;
+        
+        container.appendChild(newCard);
+        inputField.value = ""; 
+        updateProgress(); 
+    }
+
+    // Fitur Edit Judul Berkas Mandiri
+    function editItem(button) {
+        let card = button.closest('.checklist-card');
+        let titleSpan = card.querySelector('.checklist-title');
+        let currentTitle = titleSpan.innerText;
+        let newTitle = prompt("Ubah nama berkas kelengkapan administrasi:", currentTitle);
+        
+        if (newTitle !== null && newTitle.trim() !== "") {
+            titleSpan.innerText = newTitle.trim();
+        }
+    }
+
+    // Fitur Hapus Berkas Mandiri dari List
+    function deleteItem(button) {
+        let card = button.closest('.checklist-card');
+        if (confirm("Apakah Anda yakin ingin menghapus berkas ini dari daftar kelengkapan?")) {
+            card.remove();
+            updateProgress();
+        }
+    }
+
+    // Dinamis Progress Bar Real-time
+    function updateProgress() {
+        let totalItems = document.querySelectorAll('.checklist-card').length;
+        let checkedItems = document.querySelectorAll('.checklist-card input[type="checkbox"]:checked').length;
+        let percentage = totalItems === 0 ? 0 : Math.round((checkedItems / totalItems) * 100);
+        
+        document.getElementById('progressBar').style.width = percentage + '%';
+        document.getElementById('progressText').innerHTML = percentage + '% Selesai (' + checkedItems + '/' + totalItems + ' Berkas)';
+    }
+
+    // FAQ Accordion System
+    function toggleFAQ(element) {
+        let answer = element.nextElementSibling;
+        let span = element.querySelector('span');
+        if (answer.style.display === 'block') {
+            answer.style.display = 'none';
+            span.innerHTML = '▼';
+        } else {
+            answer.style.display = 'block';
+            span.innerHTML = '▲';
+        }
+    }
+
+    // FAQ Search Filter
+    function filterFAQ() {
+        let input = document.getElementById('faqSearch').value.toLowerCase();
+        let items = document.querySelectorAll('.faq-item');
+        items.forEach(item => {
+            let text = item.innerText.toLowerCase();
+            item.style.display = text.includes(input) ? 'block' : 'none';
+        });
+    }
+
+    window.onload = function() {
+        updateProgress();
+    };
+</script>
+
+</body>
+</html>
